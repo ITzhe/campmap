@@ -133,6 +133,8 @@ Page({
         cityName: app.globalData.cityName,
         scale: 11
       });
+      // 换了城市, 之前选中的营地必须收起
+      this.clearSelectedCamp();
       this.loadCamps();
     }
 
@@ -237,6 +239,8 @@ Page({
           scale: showTip ? 13 : 12,  // 手动定位时放大一点
           cityName: cityName
         });
+        // 重新定位/切城市后, 收起上一次选中的营地卡片
+        this.clearSelectedCamp();
         // 定位成功后, 用新坐标重新加载营地
         this._needReload = true;
         this.loadCamps();
@@ -487,7 +491,19 @@ Page({
   },
 
   closeBottomCard() {
-    this.setData({ showBottomCard: false, weatherInfo: '', weatherLoading: false });
+    this.clearSelectedCamp();
+  },
+
+  // 收起底部营地卡片
+  clearSelectedCamp() {
+    this.setData({
+      showBottomCard: false,
+      selectedCamp: null,
+      selectedCampName: '',
+      bottomCardTags: [],
+      weatherInfo: '',
+      weatherLoading: false
+    });
   },
 
   // ============ 查看详情 (推广期免费, 无积分限制) ============
@@ -743,6 +759,8 @@ Page({
   onTapSearchResult(e) {
     const spot = e.currentTarget.dataset.spot;
     this.setData({ searchPanelVisible: false });
+    // 搜索定位后, 收起之前选中的营地卡片
+    this.clearSelectedCamp();
     // 聚焦地图到该营地
     this.setData({
       latitude: spot.latitude,
