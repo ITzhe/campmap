@@ -345,6 +345,8 @@ Page({
 
   // ============ 构建地图标记 ============
   buildMarkers(camps) {
+    // marker.id 就是这份列表的下标, 点击时必须从同一份列表取, 否则筛选后会对错营地
+    this._displayCamps = camps;
     const markers = camps.map((c, idx) => {
       const isFree = c.parking_status == 0;
       let iconPath = '/assets/markers/free.png';
@@ -366,7 +368,9 @@ Page({
   // ============ 标记点击 ============
   onMarkerTap(e) {
     const markerId = e.markerId;
-    const camp = this.data.camps[markerId];
+    // 与 buildMarkers 使用同一份列表, 避免筛选后下标错位
+    const list = this._displayCamps || this.data.camps;
+    const camp = list[markerId];
     if (!camp) return;
 
     const dist = util.distance(
