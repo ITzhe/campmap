@@ -297,6 +297,10 @@ Page({
 
   // ============ 加载营地数据 (unified_spots 单表) ============
   async loadCamps() {
+    // 只要是重新加载视野(切换城市/重新定位/拖动地图), 就收起旧的营地卡片
+    // 放在最前面, 避免被后续逻辑或异步回调重新显示
+    this.clearSelectedCamp();
+
     // 如果正在加载, 标记需要重新加载
     if (this.data.loadingCamps) {
       this._needReload = true;
